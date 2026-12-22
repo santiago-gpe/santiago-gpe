@@ -49,9 +49,9 @@ for f in RAIZ.rglob("*"):
             linea = texto[: m.start()].count("\n") + 1
             hallazgos.append(f"{f.relative_to(RAIZ)}:{linea}: {que}: {m.group(0)[:40]}")
 
-if PUBLICO:  # también los mensajes de los commits, que se ven en GitHub
+if PUBLICO:  # también los mensajes de los commits que se van a subir, que se ven en GitHub
     import subprocess
-    log = subprocess.run(["git", "-C", str(RAIZ), "log", "--all", "--format=%h %B"], capture_output=True).stdout.decode("utf-8", "ignore")
+    log = subprocess.run(["git", "-C", str(RAIZ), "log", "HEAD", "--format=%h %B"], capture_output=True).stdout.decode("utf-8", "ignore")
     for patron, que in PATRONES + [(r"(?i)co-authored-by", "coautor en commit")]:
         for m in re.finditer(patron, log):
             hallazgos.append(f"mensaje de commit: {que}: {m.group(0)[:40]}")
